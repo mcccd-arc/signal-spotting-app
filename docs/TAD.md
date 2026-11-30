@@ -45,6 +45,7 @@ ADR-004. Write "Nothing" if the project stores no data.
 
 - Accessibility: ADR-001. [List the criteria most relevant to this project.]
 - Brand: ADR-006, using `skills/brand-[name].md` from the area.
+- Repository visibility: **public** (ADR-004, D7). Content check, 2026-11-30: no secrets, credentials, file or deployment IDs, phone numbers, or real records found. Colleagues' names and internal details of other areas were found in the template's `arc`, `itt`, `stem`, and `personal` area files. Those files were removed and scrubbed from the git history. Repeat this check before every push that adds source material or reference files.
 - [Other limits: quotas, devices, network, staff hours]
 
 ## Out of scope

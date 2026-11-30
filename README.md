@@ -6,7 +6,7 @@ A district-wide tool where Maricopa employees add and browse **signals of change
 - **Area:** Strategic Foresight Community of Practice (`foresight`)
 - **Owner:** Gordon Inman
 - **Started:** 2026-11-19, from the Work Project Template. Earlier design work: October 2026.
-- **Visibility:** private (ADR-004). Nothing in this repository may hold real signals, names, or other personal data.
+- **Visibility:** public, chosen 2026-11-30 (a departure from the area's private default; see the content check in [`docs/TAD.md`](docs/TAD.md)). Under ADR-004 (D7), everything in this repository must be public-level: no real signals, people's names, emails, file IDs, internal details, or secrets.
 
 ## Where things are
 
