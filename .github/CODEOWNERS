@@ -1,0 +1,7 @@
+# Changes to these paths need the project lead's review before merging (ADR-100, ADR-007).
+/docs/SPEC.md   @ExploreLearnMake
+/docs/TAD.md    @ExploreLearnMake
+/docs/ADRs/     @ExploreLearnMake
+/AGENTS.md      @ExploreLearnMake
+/CLAUDE.md      @ExploreLearnMake
+/.github/       @ExploreLearnMake
