@@ -3,28 +3,27 @@
 - **Status:** Accepted
 - **Date:** 2026-11-30
 - **Applies to:** this project only
-- **Changes:** the default in ADR-004 and the `foresight` area that personal-account repositories are private. ADR-004's rules on data and secrets still apply in full.
+- **Changes:** the `foresight` area's defaults, which put repositories on `ExploreLearnMake` and keep them private. ADR-004's rules on data and secrets still apply in full.
 
 ## Context
 
 The Signal Spotting App started as a solo project. It is now planned and built with colleagues across the Maricopa colleges, through the Strategic Foresight Community of Practice. Collaborators need to read the plan, discuss ideas, and propose changes without each needing to be invited before they can see anything.
 
-The repository lives on Gordon's personal GitHub account (`ExploreLearnMake`). On a personal account, collaborators get write access but cannot be made admins, so only Gordon can change the repository's settings (ADR-007).
+The repository started on Gordon's personal GitHub account (`ExploreLearnMake`), where collaborators cannot be made admins (ADR-007). Because the app is district-wide, it moved on 2026-11-30 to the `mcccd-arc` organization, which is part of Maricopa's GitHub Enterprise and has more than one owner.
 
 ## Decision
 
-- The repository is **public**. Under ADR-004 (D7), it holds only public-level content: no real signals, colleagues' names or emails, file IDs, internal details, or secrets. The content check is recorded in `docs/TAD.md`.
-- Colleagues join as **collaborators** with write access. Anyone else can read, comment on issues, or fork and open a pull request.
+- The repository lives in the **`mcccd-arc`** organization (`mcccd-arc/signal-spotting-app`) and is **public**. Internal visibility was considered and not chosen: it would limit access to Maricopa GitHub Enterprise members, and colleagues outside the enterprise would each need an invitation. Under ADR-004 (D7), it holds only public-level content: no real signals, colleagues' names or emails, file IDs, internal details, or secrets. The content check is recorded in `docs/TAD.md`.
+- Colleagues join as **collaborators** with write access. The organization requires two-factor authentication, so collaborators must turn it on. Anyone else can read, comment on issues, or fork and open a pull request.
 - **Ideas, questions, and decisions start as GitHub issues.**
-- Changes reach `main` by **pull request**. Gordon, as project lead, reviews changes to the plan (SPEC, TAD, ADRs). Any collaborator can review other changes.
+- Changes reach `main` by **pull request**, and `main` is protected: one approval is required, and `.github/CODEOWNERS` requires Gordon's review on the plan (SPEC, TAD, ADRs, `AGENTS.md`, `CLAUDE.md`) and on `.github/`. Any collaborator can review other changes.
 - Where `AGENTS.md` and other template files say "Gordon," an AI assistant reads it as **the person it is working with**. Plan changes still go to Gordon for review in the pull request.
-- Where the repository lives long term (this account or a GitHub organization with a second admin) is decided with the technology setup (SPEC OQ-1, OQ-8).
 
 ## Consequences
 
 - Collaborators can see and discuss everything without waiting for an invitation.
 - Every commit is public and permanent. A mistake, such as a real signal or a colleague's name, needs a history rewrite to remove, not just a new commit. Contributors check their changes before committing (see the README).
-- Until a second admin exists, settings changes and adding collaborators depend on Gordon.
+- Organization owners other than Gordon can manage the repository if he is unavailable (ADR-007, O5).
 
 ## Requirements (EARS)
 

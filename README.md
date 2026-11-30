@@ -9,6 +9,7 @@ This is a collaborative project. Colleagues from across the Maricopa colleges ar
 - **Project lead:** Gordon Inman
 - **Contributors:** Maricopa colleagues in the Community of Practice. Anyone in the district who wants to help is welcome (see [Working on it](#working-on-it)).
 - **Started:** 2026-11-19, from the Work Project Template. Earlier design work: October 2026.
+- **Home:** [`mcccd-arc/signal-spotting-app`](https://github.com/mcccd-arc/signal-spotting-app), the AI Resource Center's GitHub organization, because the app is district-wide.
 - **Visibility:** public, so collaborators can see and contribute (ADR-100). Everything in this repository must be public-level: no real signals, colleagues' names or emails, file IDs, internal details, or secrets (ADR-004, D7).
 
 ## Roadmap
@@ -17,7 +18,7 @@ What we need to do, in order. Each step links to the documents where the work ha
 
 - [ ] **Finish planning the features and functionality.** Settle the requirements in [`docs/SPEC.md`](docs/SPEC.md), answer the open questions (OQ-4 to OQ-7), and decide which of the [ideas below](#ideas-were-exploring) belong in the first version (OQ-10).
 - [ ] **Decide how people sign in.** Settle who gets in, what each role can do, and how anonymous posting works (OQ-2, OQ-3, ADR-005). Sign-in has to work everywhere a signal can be submitted, including a browser extension or phone if we build them.
-- [ ] **Choose the technology.** Compare the options against the decision criteria in the SPEC (OQ-1), get a review from a programming faculty member, and record the choice in an ADR. Decide at the same time where the repository will live long term (OQ-8).
+- [ ] **Choose the technology.** Compare the options against the decision criteria in the SPEC (OQ-1), get a review from a programming faculty member, and record the choice in an ADR.
 - [ ] **Build the app.** Work through [`docs/TASKS.md`](docs/TASKS.md), test every requirement, complete the accessibility checks (ADR-001), and fill in [`docs/RUNBOOK.md`](docs/RUNBOOK.md) before anyone else depends on it.
 
 ## Ideas we're exploring
@@ -44,8 +45,9 @@ Have another idea? Open an issue on GitHub and describe it.
 ### Getting access
 
 1. Create a free GitHub account if you don't have one. Your GitHub username is public, so choose one you're comfortable with.
-2. Ask Gordon to add you as a collaborator. You'll get an email invitation from GitHub.
-3. If you'd rather not join yet, you can still read everything here, comment on issues, or fork the repository and open a pull request.
+2. Turn on two-factor authentication for your GitHub account. The `mcccd-arc` organization requires it.
+3. Ask Gordon to add you as a collaborator. You'll get an email invitation from GitHub.
+4. If you'd rather not join yet, you can still read everything here, comment on issues, or fork the repository and open a pull request.
 
 ### How we work together
 
