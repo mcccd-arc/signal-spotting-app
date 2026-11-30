@@ -9,7 +9,7 @@
 
 - **Primary area:** foresight (see `docs/areas/README.md` and ADR-008)
 - **Also involves:** none
-- **Departures from area defaults:** The repository is **public** (`ExploreLearnMake/signal-spotting-app`) instead of private, so colleagues can collaborate on it (ADR-100). It may hold only public-level content (ADR-004, D7); the check is recorded in `docs/TAD.md`. The technology setup is undecided (OQ-1).
+- **Departures from area defaults:** The repository lives in the `mcccd-arc` organization (`mcccd-arc/signal-spotting-app`) instead of `ExploreLearnMake`, and it is **public** instead of private, so colleagues can collaborate on it (ADR-100). It may hold only public-level content (ADR-004, D7); the check is recorded in `docs/TAD.md`. The technology setup is undecided (OQ-1).
 
 ## Purpose
 
@@ -177,7 +177,7 @@ Priorities: **P0** required for first release, **P1** should have, **P2** nice t
 | OQ-5 | **First drivers.** Who writes the starting driver library, and from what source (for example IFTF's drivers or the CoP's own)? | Gordon |
 | OQ-6 | **Seeding from the CoP Google Space.** Whose names appear as submitters on imported items, and do the original posters need to agree? | Gordon |
 | OQ-7 | **Final category list.** Source examples: Workforce, Pedagogy, Funding/Policy, Student Life, Technology, Other. Confirm, and decide how they map to the STEEPLED tags in the area file. | Gordon |
-| OQ-8 | **Repository.** Decided 2026-11-30: `ExploreLearnMake/signal-spotting-app`, public. Still open: a second admin, or a move to an organization before others depend on the app (ADR-007). | Gordon |
+| OQ-8 | **Repository.** Decided 2026-11-30: `mcccd-arc/signal-spotting-app`, public, with more than one org owner (ADR-100). | Gordon |
 | OQ-10 | **Ideas from collaborators.** Decide for each whether it belongs in Phase 1, a later phase, or not at all: (a) a browser extension that sends the current page's link, title, and highlighted text to the submission form; (b) AI that suggests a category, STEEPLED tags, related drivers, and links to the district's strategic plan goals for a person to confirm (needs a district-approved AI tool, because the data is internal); (c) a mobile app, possibly starting as a phone-friendly web app that can be added to the home screen. Each one affects OQ-1 (technology) and OQ-2 (sign-in). | Gordon, with collaborators |
 | OQ-9 | **Names and contacts.** The exact name of the CoP shared drive, Gordon's title in the CoP, and the support contact for the app (all [CONFIRM] in the area file). | Gordon |
 
@@ -197,7 +197,7 @@ Whatever setup is chosen should:
 Why it is the working assumption: it is free, familiar to collaborators and students (the whole project is a repository), fits the Claude Code workflow, and JSON is easy to hand to an AI later. Concerns for the reviewer:
 
 1. **Real data in the repository.** Signals and contributor names would sit in JSON files in the repo, which ADR-004 D4 forbids. Using it would need a project ADR, or the data would have to live outside the repo.
-2. **Reads cannot require sign-in on a public site.** A public Pages site serves its JSON to anyone with the URL, so AUTH-1 cannot be met. A private or internal Pages site is limited by GitHub Enterprise membership, not Maricopa Workspace, so many district employees may not be able to reach it. This repository is now public on a personal account (OQ-8), so a Pages site built from it would be public, and signal data must never be stored in it.
+2. **Reads cannot require sign-in on a public site.** A public Pages site serves its JSON to anyone with the URL, so AUTH-1 cannot be met. A private or internal Pages site is limited by GitHub Enterprise membership, not Maricopa Workspace, so many district employees may not be able to reach it. This repository is public (OQ-8), so a Pages site built from it would be public, and signal data must never be stored in it. Whether Pages in the `mcccd-arc` organization can be restricted to signed-in enterprise members is unconfirmed.
 3. **Git history is permanent.** Every submission is a commit. Removing a reported signal (REPORT-5) would not remove it from history, which matters for sensitive content and for any anonymity promise.
 4. **A write service is a second system.** A static site cannot write. A small service must verify the Google sign-in token and commit to the repo with a stored token. That is a credential with write access to maintain, and someone has to own the account it runs on (ADR-007).
 5. **Concurrent writes.** Two people submitting at once can collide in a single JSON file. The service needs retry logic, or one file per signal.
