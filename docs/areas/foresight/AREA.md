@@ -9,8 +9,8 @@
 | **Key** | `foresight` |
 | **Sign-in organization** (ADR-005) | Maricopa County Community College District Google Workspace: employees at all ten colleges and the District Office. Student `@maricopa.edu` accounts are outside it. |
 | **Apps Script access setting** | *Anyone within Maricopa County Community College District* |
-| **GitHub home** (ADR-007) | `ExploreLearnMake` (Gordon's personal account) |
-| **Repository visibility** | private; public only for a public site with nothing internal in the repo (ADR-004) |
+| **GitHub home** (ADR-007) | `mcccd-arc` organization (Maricopa GitHub Enterprise; more than one owner; two-factor authentication required) |
+| **Repository visibility** | public, for collaboration across the colleges (ADR-100); the repository holds only public-level content (ADR-004, D7) |
 | **Repository naming** | `foresight-<short-name>` (e.g., `foresight-signals`) |
 | **Brand** (ADR-006) | Maricopa Community Colleges (district), `skills/brand-maricopa.md` |
 | **Shared drive for files and app data** | CoP shared drive [CONFIRM: exact name] |
@@ -59,7 +59,8 @@ The community of practice collects signals of change across the STEEPLED categor
 ## Governance flags
 
 - **Members at every college can sign in** to apps deployed to *Anyone within Maricopa County Community College District* (ADR-005). Signal Spotting's plan for its own Google sign-in through a small write service was based on the old Rio-only assumption: revisit it before building. It needs a project ADR only if it must serve people outside the organization.
-- **Personal GitHub isn't org-owned.** Keep repos private, and add a second admin or move to an org before others depend on a tool (ADR-007).
+- **Public repository.** Anyone can read it. Keep real signals, colleagues' names and emails, file IDs, internal details, and secrets out of every file, commit, issue, and pull request (ADR-004, ADR-100).
+- **Org membership isn't required to contribute.** Add colleagues who aren't in the `mcccd-arc` organization as outside collaborators on this repository, so they don't get read access to ARC's other repositories.
 - Scenarios and forecasts aren't predictions or policy. Label them clearly when they go to leadership.
 
 ## Related work and folders

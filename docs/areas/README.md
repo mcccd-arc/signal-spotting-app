@@ -15,7 +15,7 @@ The AI reads only the area(s) the project names. This repository is public, so i
 
 | Key | Area | Sign-in organization | GitHub home | Brand | Files live in |
 |---|---|---|---|---|---|
-| [`foresight`](foresight/AREA.md) | Strategic Foresight Community of Practice (district) | MCCCD Workspace | `ExploreLearnMake` (private by default; this repo is public in `mcccd-arc`, ADR-100) | Maricopa district | CoP shared drive |
+| [`foresight`](foresight/AREA.md) | Strategic Foresight Community of Practice (district) | MCCCD Workspace | `mcccd-arc` org (public, ADR-100) | Maricopa district | CoP shared drive |
 
 ## A project that touches more than one area
 
