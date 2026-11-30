@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <base target="_top">
+    <meta charset="utf-8">
+    <?!= include('ui/Styles'); ?>
+  </head>
+  <body data-blocked-domains="<?= blockedDomains ?>">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <p class="app-name"><?= appName ?></p>
+        <p class="user">Signed in as <?= user.name || user.email ?></p>
+      </div>
+    </header>
+
+    <main id="main" class="wrap" tabindex="-1">
+      <h1 id="page-title">Dashboard</h1>
+
+      <!-- Errors that need attention now. -->
+      <div id="alerts" role="alert"></div>
+      <!-- Quiet confirmations, such as "Saved." -->
+      <div id="status" role="status" class="visually-hidden"></div>
+
+      <section aria-labelledby="welcome-heading">
+        <h2 id="welcome-heading">Welcome</h2>
+        <p id="welcome">Loading…</p>
+      </section>
+
+      <!-- Example module: user management (Admin only). Remove or replace as the SPEC requires. -->
+      <section id="users-section" aria-labelledby="users-heading" hidden>
+        <h2 id="users-heading">Users</h2>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="users-caption">
+          <table>
+            <caption id="users-caption">People who can use this app</caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Roles</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="users-body"></tbody>
+          </table>
+        </div>
+
+        <h3 id="add-user-heading">Add a user</h3>
+        <div id="user-errors" class="error-summary" tabindex="-1" hidden>
+          <h4 id="user-errors-heading" class="summary-heading">Fix these before saving</h4>
+          <ul id="user-errors-list"></ul>
+        </div>
+        <form id="user-form" novalidate aria-labelledby="add-user-heading">
+          <div class="field">
+            <label for="user-email">Email</label>
+            <span class="hint" id="user-email-hint">Their <?= orgName ?> employee email, from any college or the District Office.</span>
+            <input type="email" id="user-email" name="email" autocomplete="off"
+                   aria-describedby="user-email-hint user-email-error" required>
+            <p class="field-error" id="user-email-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="user-name">Name</label>
+            <input type="text" id="user-name" name="name" autocomplete="off"
+                   aria-describedby="user-name-error" required>
+            <p class="field-error" id="user-name-error" hidden></p>
+          </div>
+          <fieldset class="field" id="user-roles" aria-describedby="user-roles-error">
+            <legend>Roles</legend>
+            <label class="check"><input type="checkbox" name="roles" value="Admin"> Admin</label>
+            <p class="field-error" id="user-roles-error" hidden></p>
+          </fieldset>
+          <button type="submit" class="btn">Add user</button>
+        </form>
+      </section>
+    </main>
+
+    <?!= include('ui/Scripts'); ?>
+  </body>
+</html>

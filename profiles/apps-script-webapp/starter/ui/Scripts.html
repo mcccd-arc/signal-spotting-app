@@ -1,0 +1,196 @@
+<script>
+  /**
+   * Browser code. Rules (PROFILE.md, ADR-001):
+   * - Build the page with createElement and textContent, never innerHTML with data.
+   * - Announce results in #status (polite) and problems in #alerts.
+   * - The server re-checks everything; browser checks are for quick feedback only.
+   */
+
+  /** Domains that can never sign in, from BLOCKED_DOMAINS on the server, set on <body> by Code.js. */
+  const BLOCKED_DOMAINS = (document.body.dataset.blockedDomains || '').split(',').filter(String);
+
+  const els = {
+    alerts: document.getElementById('alerts'),
+    status: document.getElementById('status'),
+    welcome: document.getElementById('welcome'),
+    usersSection: document.getElementById('users-section'),
+    usersBody: document.getElementById('users-body'),
+    userForm: document.getElementById('user-form'),
+    userErrors: document.getElementById('user-errors'),
+    userErrorsList: document.getElementById('user-errors-list')
+  };
+
+  /**
+   * Calls a server api_* function and returns a promise.
+   * @param {string} fnName Server function name.
+   * @param {...*} args Arguments to send.
+   * @return {Promise<*>} The server's return value.
+   */
+  function callServer(fnName, ...args) {
+    return new Promise(function (resolve, reject) {
+      google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(function (err) { reject(err instanceof Error ? err : new Error(String(err))); })[fnName](...args);
+    });
+  }
+
+  /**
+   * Announces a short confirmation to screen readers.
+   * @param {string} message Text to announce.
+   */
+  function announce(message) {
+    els.status.textContent = '';
+    window.setTimeout(function () { els.status.textContent = message; }, 50);
+  }
+
+  /**
+   * Shows a message at the top of the page. Errors are announced by role="alert".
+   * @param {string} message Text to show.
+   * @param {'error'|'success'} kind Type of message.
+   */
+  function showNotice(message, kind) {
+    els.alerts.replaceChildren();
+    if (!message) return;
+    const box = document.createElement('div');
+    box.className = 'notice notice-' + kind;
+    const icon = document.createElement('span');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = kind === 'error' ? '⚠' : '✓';
+    const text = document.createElement('p');
+    text.style.margin = '0';
+    text.textContent = (kind === 'error' ? 'Error: ' : '') + message;
+    box.append(icon, text);
+    els.alerts.append(box);
+  }
+
+  /**
+   * Makes a status badge with icon and text (not color alone).
+   * @param {boolean} active Whether the record is active.
+   * @return {HTMLElement} The badge.
+   */
+  function statusBadge(active) {
+    const badge = document.createElement('span');
+    badge.className = 'badge ' + (active ? 'badge-success' : 'badge-neutral');
+    const icon = document.createElement('span');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = active ? '●' : '○';
+    badge.append(icon, document.createTextNode(active ? 'Active' : 'Inactive'));
+    return badge;
+  }
+
+  /**
+   * Fills the users table.
+   * @param {Object[]} users User records from the server.
+   */
+  function renderUsers(users) {
+    els.usersBody.replaceChildren();
+    users
+      .slice()
+      .sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); })
+      .forEach(function (u) {
+        const row = document.createElement('tr');
+        const name = document.createElement('th');
+        name.scope = 'row';
+        name.textContent = u.name;
+        const email = document.createElement('td');
+        email.textContent = u.email;
+        const roles = document.createElement('td');
+        roles.textContent = u.roles;
+        const status = document.createElement('td');
+        status.append(statusBadge(u.is_active));
+        row.append(name, email, roles, status);
+        els.usersBody.append(row);
+      });
+  }
+
+  /** Loads users from the server and shows them. */
+  function loadUsers() {
+    return callServer('api_listUsers').then(renderUsers);
+  }
+
+  /**
+   * Shows form errors next to each field and in a summary that gets focus.
+   * @param {Array<{fieldId: string, message: string}>} errors Problems found.
+   */
+  function showFormErrors(errors) {
+    ['user-email', 'user-name', 'user-roles'].forEach(function (id) {
+      const field = document.getElementById(id);
+      const msg = document.getElementById(id + '-error');
+      field.removeAttribute('aria-invalid');
+      msg.hidden = true;
+      msg.textContent = '';
+    });
+    els.userErrorsList.replaceChildren();
+    els.userErrors.hidden = !errors.length;
+    errors.forEach(function (e) {
+      const field = document.getElementById(e.fieldId);
+      const msg = document.getElementById(e.fieldId + '-error');
+      if (field.tagName !== 'FIELDSET') field.setAttribute('aria-invalid', 'true');
+      msg.textContent = e.message;
+      msg.hidden = false;
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + e.fieldId;
+      link.textContent = e.message;
+      link.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        const target = field.tagName === 'FIELDSET' ? field.querySelector('input') : field;
+        target.focus();
+      });
+      item.append(link);
+      els.userErrorsList.append(item);
+    });
+    if (errors.length) els.userErrors.focus();
+  }
+
+  /**
+   * Reads and checks the add-user form.
+   * @return {{values: Object, errors: Array<{fieldId: string, message: string}>}}
+   */
+  function readUserForm() {
+    const form = els.userForm;
+    const values = {
+      email: form.elements.email.value.trim().toLowerCase(),
+      name: form.elements.name.value.trim(),
+      roles: Array.from(form.querySelectorAll('input[name="roles"]:checked')).map(function (c) { return c.value; })
+    };
+    const errors = [];
+    if (!values.email) errors.push({ fieldId: 'user-email', message: 'Enter an email address.' });
+    else if (!/^[^@\s]+@[^@\s]+$/.test(values.email)) {
+      errors.push({ fieldId: 'user-email', message: 'Enter a full email address.' });
+    } else if (BLOCKED_DOMAINS.some(function (d) { return values.email.endsWith(d); })) {
+      errors.push({ fieldId: 'user-email', message: 'Student accounts (' + BLOCKED_DOMAINS.join(', ') + ') can\u2019t sign in. Use the person\u2019s employee email.' });
+    }
+    if (!values.name) errors.push({ fieldId: 'user-name', message: 'Enter a name.' });
+    if (!values.roles.length) errors.push({ fieldId: 'user-roles', message: 'Choose at least one role.' });
+    return { values: values, errors: errors };
+  }
+
+  els.userForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    const result = readUserForm();
+    showFormErrors(result.errors);
+    if (result.errors.length) return;
+    const button = els.userForm.querySelector('button[type="submit"]');
+    button.disabled = true;
+    callServer('api_saveUser', result.values)
+      .then(function (saved) {
+        els.userForm.reset();
+        showNotice('', 'success');
+        announce('Added ' + saved.name + '.');
+        return loadUsers();
+      })
+      .catch(function (err) { showNotice(err.message, 'error'); })
+      .finally(function () { button.disabled = false; });
+  });
+
+  callServer('api_getBootstrap')
+    .then(function (boot) {
+      els.welcome.textContent = 'Hello, ' + (boot.user.name || boot.user.email) + '.';
+      if (boot.user.roles.indexOf('Admin') !== -1) {
+        els.usersSection.hidden = false;
+        return loadUsers();
+      }
+    })
+    .catch(function (err) { showNotice(err.message, 'error'); });
+</script>

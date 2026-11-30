@@ -1,0 +1,26 @@
+.DS_Store
+Thumbs.db
+node_modules/
+.vscode/
+*.log
+
+# Windows / Google Drive folder metadata
+desktop.ini
+
+# clasp (ADR-004). .clasp.json points at a specific script; copy .clasp.json.example instead.
+.clasp.json
+.clasprc.json
+
+# Secrets (ADR-004). Commit the matching *.example file instead.
+.env
+.env.*
+!.env.example
+
+# Data never goes in the repository (ADR-004).
+*.csv
+*.xlsx
+*.xls
+exports/
+
+# Source material for prompt 05 may include drafts; review before committing.
+source/private/

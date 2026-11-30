@@ -1,0 +1,100 @@
+# Deploys an apps-script-webapp project with clasp (ADR-007, skills/clasp-deploy.md).
+#
+#   push to dev  -> pushes code to the TEST script (environment: development)
+#   push to main -> pushes code to the LIVE script and updates its web app
+#                   deployment in place, so the URL never changes (environment: production)
+#
+# Does nothing until the repository variable APPS_SCRIPT_DIR is set
+# (for example, builds/semiconductor-lab-manager), so embed-only projects can
+# keep this file without it running.
+#
+# Needs, per environment (Settings > Environments):
+#   secret   CLASPRC_JSON   contents of ~/.clasprc.json after `clasp login`
+#   variable SCRIPT_ID      the Apps Script project ID for that environment
+#   variable DEPLOYMENT_ID  (production only) the web app deployment to update
+
+name: Deploy Apps Script
+
+on:
+  push:
+    branches: [main, dev]
+    paths:
+      - "builds/**"
+      - ".github/workflows/apps-script-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apps-script-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ vars.APPS_SCRIPT_DIR != '' }}
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name == 'main' && 'production' || 'development' }}
+    defaults:
+      run:
+        working-directory: ${{ vars.APPS_SCRIPT_DIR }}
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: |
+          shopt -s nullglob
+          files=(server/*.js)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::No server/*.js files found in $PWD"
+            exit 1
+          fi
+          for f in "${files[@]}"; do node --check "$f"; done
+
+      - name: Install clasp
+        run: npm install --global @google/clasp@3
+
+      - name: Write clasp credentials
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+        run: |
+          if [ -z "$CLASPRC_JSON" ]; then
+            echo "::error::The CLASPRC_JSON secret is not set for this environment. See skills/clasp-deploy.md."
+            exit 1
+          fi
+          umask 077
+          printf '%s' "$CLASPRC_JSON" > "$HOME/.clasprc.json"
+
+      - name: Point clasp at this environment's script
+        env:
+          SCRIPT_ID: ${{ vars.SCRIPT_ID }}
+        run: |
+          if [ -z "$SCRIPT_ID" ]; then
+            echo "::error::The SCRIPT_ID variable is not set for this environment. See skills/clasp-deploy.md."
+            exit 1
+          fi
+          printf '{"scriptId":"%s","rootDir":"."}\n' "$SCRIPT_ID" > .clasp.json
+
+      - name: Push code
+        run: clasp push --force
+
+      - name: Update the live web app deployment
+        if: ${{ github.ref_name == 'main' }}
+        env:
+          DEPLOYMENT_ID: ${{ vars.DEPLOYMENT_ID }}
+        run: |
+          if [ -z "$DEPLOYMENT_ID" ]; then
+            echo "::warning::DEPLOYMENT_ID is not set, so code was pushed but the live deployment was not updated."
+            exit 0
+          fi
+          clasp update-deployment "$DEPLOYMENT_ID" --description "main ${GITHUB_SHA::7}"
+
+      - name: Remove credentials
+        if: ${{ always() }}
+        run: rm -f "$HOME/.clasprc.json"

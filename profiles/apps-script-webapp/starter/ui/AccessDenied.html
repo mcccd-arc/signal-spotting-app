@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <base target="_top">
+    <meta charset="utf-8">
+    <?!= include('ui/Styles'); ?>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <p class="app-name"><?= appName ?></p>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <h1>Access not granted</h1>
+      <p>You're signed in, but this account isn't set up to use <?= appName ?>.</p>
+      <p>Make sure you're signed in with your <strong><?= orgName ?></strong> employee Google account (from any college or the District Office), not a personal account or a student account.</p>
+      <? if (contact) { ?>
+        <p>If you need access, email <a href="mailto:<?= contact ?>"><?= contact ?></a>.</p>
+      <? } else { ?>
+        <p>If you need access, contact the person who shared this app with you.</p>
+      <? } ?>
+    </main>
+  </body>
+</html>
