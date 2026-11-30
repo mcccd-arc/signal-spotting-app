@@ -2,6 +2,14 @@
 
 Instructions for any AI agent or assistant working in this repository. Read this file before doing anything else.
 
+## This project is collaborative and public
+
+Read this first, then `docs/ADRs/ADR-100-public-collaborative-repository.md`.
+
+- Colleagues across the Maricopa colleges work on this project with Gordon, who is the project lead. Where this file says "Gordon," read it as the person you are working with. Interview them, explain tradeoffs to them, and stop for their review.
+- Changes to the SPEC, TAD, or ADRs still need Gordon's review before they are merged into `main`, through a pull request. Work on a branch, not on `main`.
+- The repository is **public** (ADR-100). That replaces the ADR-004 line below that personal-account repositories are private. Never write a real signal, a colleague's name or email, a file ID, an internal detail, or a secret into any file, commit message, issue, or pull request.
+
 This repository was created from Gordon Inman's **Work Project Template**. It holds **one project**, which belongs to one primary **area** of his work (`docs/areas/`), and is on one of two **tracks**: a build (software) or a document.
 
 ## The rule

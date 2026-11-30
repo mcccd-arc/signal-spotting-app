@@ -1,6 +1,7 @@
 # SPEC: Signal Spotting App
 
-- **Owner:** Gordon Inman, Strategic Foresight Community of Practice [CONFIRM: title]
+- **Owner:** Gordon Inman, Strategic Foresight Community of Practice [CONFIRM: title] (project lead)
+- **Contributors:** Colleagues across the Maricopa colleges, through the Community of Practice. This is a collaborative project (ADR-100); names are kept out of this public repository.
 - **Status:** In review
 - **Last updated:** 2026-11-30
 
@@ -8,7 +9,7 @@
 
 - **Primary area:** foresight (see `docs/areas/README.md` and ADR-008)
 - **Also involves:** none
-- **Departures from area defaults:** The repository is **public** (`ExploreLearnMake/signal-spotting-app`) instead of private. ADR-004 allows this only if the repository holds public-level content (D7); the check is recorded in `docs/TAD.md`. The technology setup is undecided (OQ-1).
+- **Departures from area defaults:** The repository is **public** (`ExploreLearnMake/signal-spotting-app`) instead of private, so colleagues can collaborate on it (ADR-100). It may hold only public-level content (ADR-004, D7); the check is recorded in `docs/TAD.md`. The technology setup is undecided (OQ-1).
 
 ## Purpose
 
@@ -148,7 +149,7 @@ Priorities: **P0** required for first release, **P1** should have, **P2** nice t
 ## Out of scope
 
 - A working relevance rating (storing, averaging, or showing a breakdown by college or role)
-- AI clustering of signals into themes, AI-drafted So What text, AI-suggested drivers, and trend detection over time
+- AI clustering of signals into themes, AI-drafted So What text, AI-suggested drivers, and trend detection over time (AI help with analyzing and categorizing signals is under discussion: OQ-10)
 - An on-demand report or query tool for administrators
 - Student or other non-employee access
 - AI-assisted moderation triage
@@ -169,7 +170,7 @@ Priorities: **P0** required for first release, **P1** should have, **P2** nice t
 
 | # | Question | Owner |
 |---|---|---|
-| OQ-1 | **Technology setup.** Working assumption: GitHub Pages + JSON files + a small write service. Template default: `apps-script-webapp` (Apps Script + a Google Sheet on the CoP shared drive). Decide before development, after review by a programming faculty member. Decision criteria and concerns follow this table. | Gordon, with a programming faculty reviewer [CONFIRM: who] |
+| OQ-1 | **Technology setup.** Working assumption: GitHub Pages + JSON files + a small write service. Template default: `apps-script-webapp` (Apps Script + a Google Sheet on the CoP shared drive). Decide before development, after review by a programming faculty member. Decision criteria and concerns follow this table. | Gordon and collaborators, with a programming faculty reviewer [CONFIRM: who] |
 | OQ-2 | **Who gets in.** Auto-add any signed-in district employee as a Contributor (departs from the template's allow-list default and needs a project ADR), or keep an allow list a Maintainer manages? | Gordon |
 | OQ-3 | **Anonymous posting.** The template requires recording who made every change (ADR-005 I5). Options: show "Anonymous" to readers but keep authorship in a Maintainer-only record; truly anonymous with no record (needs a project ADR); or drop the option. Whatever is chosen, the form must say who can still see authorship. Depends on OQ-1. | Gordon |
 | OQ-4 | **Retention and backup.** How long are signals and user records kept, and how are they backed up and exported? | Gordon |
@@ -177,6 +178,7 @@ Priorities: **P0** required for first release, **P1** should have, **P2** nice t
 | OQ-6 | **Seeding from the CoP Google Space.** Whose names appear as submitters on imported items, and do the original posters need to agree? | Gordon |
 | OQ-7 | **Final category list.** Source examples: Workforce, Pedagogy, Funding/Policy, Student Life, Technology, Other. Confirm, and decide how they map to the STEEPLED tags in the area file. | Gordon |
 | OQ-8 | **Repository.** Decided 2026-11-30: `ExploreLearnMake/signal-spotting-app`, public. Still open: a second admin, or a move to an organization before others depend on the app (ADR-007). | Gordon |
+| OQ-10 | **Ideas from collaborators.** Decide for each whether it belongs in Phase 1, a later phase, or not at all: (a) a browser extension that sends the current page's link, title, and highlighted text to the submission form; (b) AI that suggests a category, STEEPLED tags, related drivers, and links to the district's strategic plan goals for a person to confirm (needs a district-approved AI tool, because the data is internal); (c) a mobile app, possibly starting as a phone-friendly web app that can be added to the home screen. Each one affects OQ-1 (technology) and OQ-2 (sign-in). | Gordon, with collaborators |
 | OQ-9 | **Names and contacts.** The exact name of the CoP shared drive, Gordon's title in the CoP, and the support contact for the app (all [CONFIRM] in the area file). | Gordon |
 
 ### OQ-1: decision criteria
@@ -187,7 +189,7 @@ Whatever setup is chosen should:
 2. Require Maricopa sign-in before any data is shown, reads included (ADR-004 D6, ADR-005 I1).
 3. Need no IT hosting approval for Phase 1.
 4. Survive the owner leaving, with a documented handoff (ADR-007).
-5. Be maintainable by one person working with an AI assistant.
+5. Be maintainable by a small group of colleagues working with AI assistants, none of whom is a full-time developer.
 6. Let student developers help with the code without seeing real data.
 
 ### OQ-1: concerns about the working assumption (GitHub Pages + JSON + write service)
